@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Doba – strona fotografa</title>
+<link rel="icon" href="logo.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Przykładowa strona fotografa. Suwak pory dnia zmienia zdjęcia i kolory całej strony, galeria z filtrami, cennik sesji i obliczanie złotej godziny dla wybranej daty.">
+<link rel="canonical" href="https://stronnik.online/fotograf.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Doba – strona fotografa"><meta property="og:description" content="Suwak pory dnia zmienia zdjęcia i kolory całej strony. Galeria, cennik i złota godzina dla wybranej daty."><meta property="og:url" content="https://stronnik.online/fotograf.html"><meta property="og:image" content="https://stronnik.online/fotograf.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="doba/h0.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;500;700&display=swap">
+<style>
+@property --bg{syntax:'<color>';inherits:true;initial-value:#f7ebe8}@property --ink{syntax:'<color>';inherits:true;initial-value:#2b2438}@property --ac{syntax:'<color>';inherits:true;initial-value:#b53a5e}@property --on{syntax:'<color>';inherits:true;initial-value:#fff}
+:root{--dim:color-mix(in oklab,var(--ink) 74%,var(--bg));--ln:color-mix(in oklab,var(--ink) 20%,var(--bg));--pan:color-mix(in oklab,var(--ink) 6%,var(--bg));transition:--bg .7s,--ink .7s,--ac .7s,--on .7s;--c:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;--px:max(20px,4vw)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 'Sofia Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}h1,h2{font-family:var(--c);font-weight:800;line-height:.92;letter-spacing:-.01em;text-wrap:balance}h2{font-size:clamp(46px,6.4vw,96px)}h3{font-size:22px;font-weight:700;line-height:1.25}a{color:inherit}img{display:block}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:4px;background:var(--ac);color:var(--on);font-weight:700;text-decoration:none;text-align:center}.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+
+.hero{position:relative;height:100svh;min-height:620px;max-height:1200px;color:#fff;background:#1a1520;display:flex;flex-direction:column;overflow:hidden;--ac:#fff;--on:#16121c}
+.ph{position:absolute;inset:0}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.ph img:first-child{opacity:1}
+.ph:after{content:'';position:absolute;inset:0;background:linear-gradient(#0a0810a6,#0a081000 24%,#0a081000 36%,#0a0810b8 82%,#0a0810d9)}
+header{position:relative;display:flex;align-items:center;gap:6px 28px;padding:18px var(--px)}header b{font:800 44px/1 var(--c);margin-right:auto}header a{padding:12px 0;text-decoration:none;font-weight:500}header a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.lang{display:flex}.lang button{min-width:44px;min-height:44px;font-weight:700;opacity:.75}.lang [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.say{position:relative;margin-top:auto;padding:0 var(--px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+h1{font-size:clamp(44px,5.4vw,84px);max-width:9.5em}.say p{margin-top:14px;max-width:27em;font-size:19px;text-wrap:balance}.say .btn{margin-top:24px}
+.clk{text-align:right;flex:none}.clk output{display:block;font:800 clamp(140px,24vw,380px)/.74 var(--c);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.clk small{display:block;margin-top:20px;font-size:15px}
+.day{position:relative;display:flex;gap:18px;align-items:flex-start;padding:26px var(--px) max(22px,env(safe-area-inset-bottom))}
+#play{flex:none;width:48px;height:48px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center}#play:hover{background:#fff;color:#16121c}#play svg{width:18px;height:18px;fill:currentColor}
+.rail{flex:1;position:relative}.rail input{appearance:none;width:100%;height:48px;margin:0;background:none;display:block;cursor:grab;touch-action:pan-y}.rail input:active{cursor:grabbing}
+.rail input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f3b9b3,#a9c08d 19%,#4b9be8 39%,#d8c260 62%,#e8703a 73%,#c65fc0 82%,#2c2150)}.rail input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f3b9b3,#a9c08d 19%,#4b9be8 39%,#d8c260 62%,#e8703a 73%,#c65fc0 82%,#2c2150)}
+.rail input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0008}.rail input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0008}
+.tk{position:relative;height:20px;margin:0 14px;font-size:15px;font-variant-numeric:tabular-nums}.tk span{position:absolute;transform:translateX(-50%)}
+
+section{padding:clamp(72px,9vw,140px) var(--px) 0}.hd{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
+.flt{display:flex;flex-wrap:wrap;gap:8px}.flt button{min-height:46px;padding:8px 18px;border:1px solid var(--ln);border-radius:4px;font-weight:500}.flt button:hover{border-color:var(--ink)}.flt [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#gal{position:relative}#gal button{position:absolute;padding:0;overflow:hidden;background:var(--pan);transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),opacity .3s}#gal button.off{opacity:0;visibility:hidden;pointer-events:none}#gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}#gal button:hover img{transform:scale(1.035)}#gal :focus-visible{outline-offset:-4px;outline-color:#fff}
+
+.me{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,110px);align-items:center}.me img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}.me p{margin-top:20px;max-width:33em;font-size:20px;color:var(--dim);text-wrap:pretty}
+.of{margin-top:36px;border-top:3px solid var(--ink)}.of li{list-style:none;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 130px 130px;gap:8px 32px;align-items:center;padding:24px 0;border-bottom:1px solid var(--ln)}.of p{color:var(--dim)}.of strong{font:800 46px/1 var(--c);white-space:nowrap}.of .btn{min-height:46px;padding:8px 18px;background:none;color:var(--ink);border:2px solid var(--ink)}.of .btn:hover,.of .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);filter:none}
+#termin{padding-bottom:clamp(72px,9vw,140px)}.tm{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);margin-top:36px;align-items:start}
+.sun svg{display:block;width:100%;height:auto;overflow:visible}.sun text{font:500 16px 'Sofia Sans',sans-serif;fill:var(--dim)}.gold{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.gold span{color:var(--dim);display:block}.gold strong{display:block;font:800 clamp(38px,4.6vw,64px)/1 var(--c);font-variant-numeric:tabular-nums;margin-top:4px;white-space:nowrap}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{display:grid;gap:6px;font-weight:500}label.f{grid-column:1/-1}input:not([type=range]),select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid color-mix(in oklab,var(--ink) 55%,var(--bg));border-radius:4px;background:var(--bg)}select option{background:var(--bg);color:var(--ink)}textarea{min-height:104px;resize:vertical;display:block}form .btn{justify-self:start;grid-column:1/-1}#msg{grid-column:1/-1;color:var(--dim);white-space:pre-line}#msg:empty{display:none}
+footer{border-top:1px solid var(--ln);padding:28px var(--px) 36px;font-size:16px;color:var(--dim);display:grid;gap:8px}footer p{max-width:90em}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0c0a10;color:#fff;--ac:#fff}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}dialog::backdrop{background:#0c0a10}.lt{display:flex;align-items:center;justify-content:space-between;padding:10px var(--px)}.lt button,.lb button{min-height:48px;padding:8px 18px;border:1px solid #ffffff59;border-radius:4px;font-weight:500}dialog button:hover{background:#fff;color:#111}#big{width:100%;height:100%;object-fit:contain;padding:0 var(--px);touch-action:pan-y}.lb{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px var(--px) max(16px,env(safe-area-inset-bottom))}.lb p{text-align:center}
+@media(max-width:900px){.me,.tm{grid-template-columns:minmax(0,1fr)}.of li{grid-template-columns:minmax(0,1fr) auto}.of .btn{width:100%}.of p{grid-column:1/-1;grid-row:2}.of .btn{grid-column:1/-1;grid-row:3}}
+@media(max-width:760px){header{padding-block:10px;gap:0 18px}header a{display:none}.say{flex-direction:column-reverse;align-items:flex-start;gap:16px}.clk{text-align:left}.clk output{font-size:min(43vw,23svh)}.clk small{margin-top:12px}.say p{font-size:18px;margin-top:10px}.say .btn{margin-top:18px}h1{font-size:44px}.day{padding-top:18px;gap:14px}.tk .x{display:none}body{font-size:17px}}
+@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}.sun text{font-size:24px}.gold{gap:14px}.gold strong{font-size:min(8.6vw,36px)}.flt button{padding:8px 14px}}
+@media(max-height:560px) and (min-width:600px){.hero{min-height:480px}.say p{display:none}.clk output{font-size:150px}h1{font-size:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:root{transition:none!important}}
+</style></head><body>
+<div class="hero" id="top"><div class="ph" id="ph"></div>
+<header><b>Doba</b><a href="#galeria">Galeria</a><a href="#oferta">Sesje i ceny</a><a href="#termin">Umów termin</a><span class="lang"><button data-lang="pl">PL</button><button data-lang="ru">RU</button></span></header>
+<div class="say"><div><h1>Zdjęcia o właściwej porze</h1><p>Portrety, miasto i natura. Najpierw dobieram światło, potem miejsce i kadr.</p><a class="btn" href="#termin">Umów termin</a></div>
+<div class="clk"><output id="clk" for="r">05:40</output><small id="cr"></small></div></div>
+<div class="day"><button id="play" aria-label="Zatrzymaj dzień"></button><div class="rail"><input type="range" id="r" min="340" max="1470" value="340" aria-label="Pora dnia"><div class="tk" id="tk" aria-hidden="true"></div></div></div></div>
+<main>
+<section id="galeria"><div class="hd"><h2>Galeria</h2><div class="flt" id="flt"><button data-k="">Wszystkie</button><button data-k="l">Ludzie</button><button data-k="m">Miasto</button><button data-k="n">Natura</button></div></div><div id="gal"></div></section>
+<section class="me"><img src="doba/o823.webp" width="1100" height="1100" loading="lazy" alt=""><div><h2>Bez sztywnego pozowania</h2><p>Spacerujemy, rozmawiamy, a ja robię zdjęcia. Podpowiem, co założyć i gdzie stanąć.</p><p>Po sesji dostajesz galerię online i sam wybierasz kadry do obróbki.</p></div></section>
+<section id="oferta"><h2>Sesje i ceny</h2><ul class="of" id="of"></ul></section>
+<section id="termin"><h2>Złota godzina w dniu sesji</h2><div class="tm"><div class="sun"><svg id="sun" viewBox="0 0 800 330" role="img" aria-label="Wysokość słońca w ciągu dnia"></svg><div class="gold"><div><span>Rano</span><strong id="g1"></strong></div><div><span>Wieczorem</span><strong id="g2"></strong></div></div></div>
+<form id="fm"><label>Data<input type="date" id="dt" required></label><label>Miasto<select id="ct"></select></label><label class="f">Sesja<select id="ss"></select></label><label class="f">O czym mają być zdjęcia?<textarea id="tx" placeholder="Na przykład: rodzinny spacer z psem"></textarea></label><button class="btn">Przygotuj wiadomość</button><output id="msg"></output></form></div></section></main>
+<footer><p>To strona pokazowa: takiego studia nie ma, a formularz niczego nie wysyła.</p><p><span>Zdjęcia z serwisu Unsplash, autorzy:</span> <span id="au"></span></p></footer>
+<dialog id="dl" aria-label="Zdjęcie"><div class="lt"><span id="no"></span><button id="cl">Zamknij</button></div><img id="big" alt=""><div class="lb"><button id="pv">Poprzednie</button><p id="cap"></p><button id="nx">Następne</button></div></dialog>
+<script src="lang.js"></script>
+<script>{
+const $=i=>document.getElementById(i),U='https://unsplash.com/photos/',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L=i18n({'Galeria':'Галерея','Sesje i ceny':'Съёмки и цены','Umów termin':'Выбрать дату','Zdjęcia o właściwej porze':'Снимаю в нужный час','Portrety, miasto i natura. Najpierw dobieram światło, potem miejsce i kadr.':'Портреты, город и природа. Сначала подбираю свет, потом место и кадр.','Zatrzymaj dzień':'Остановить день','Uruchom dzień':'Запустить день','Pora dnia':'Время суток','Wszystkie':'Все','Ludzie':'Люди','Miasto':'Город','Natura':'Природа',
+'Bez sztywnego pozowania':'Без натянутых поз','Spacerujemy, rozmawiamy, a ja robię zdjęcia. Podpowiem, co założyć i gdzie stanąć.':'Гуляем, разговариваем, а я снимаю. Подскажу, что надеть и где встать.','Po sesji dostajesz galerię online i sam wybierasz kadry do obróbki.':'После съёмки вы получаете онлайн-галерею и сами выбираете кадры для обработки.',
+'Portret w plenerze':'Портрет на улице','Półtorej godziny, jedno miejsce, 15 zdjęć po obróbce':'Полтора часа, одно место, 15 обработанных фото','Rodzina albo para':'Семья или пара','Dwie godziny, dwa miejsca, 30 zdjęć po obróbce':'Два часа, два места, 30 обработанных фото','Ślub':'Свадьба','Od przygotowań do pierwszego tańca, minimum 300 zdjęć':'От сборов до первого танца, минимум 300 фото','Wybierz':'Выбрать','Wybrano':'Выбрано',
+'Złota godzina w dniu sesji':'Золотой час в день съёмки','Wysokość słońca w ciągu dnia':'Высота солнца в течение дня','Rano':'Утром','Wieczorem':'Вечером','Data':'Дата','Sesja':'Съёмка','O czym mają być zdjęcia?':'О чём должны быть фото?','Na przykład: rodzinny spacer z psem':'Например: семейная прогулка с собакой','Przygotuj wiadomość':'Подготовить сообщение',
+'To strona pokazowa: takiego studia nie ma, a formularz niczego nie wysyła.':'Это сайт-пример: такой студии нет, а форма ничего не отправляет.','Zdjęcia z serwisu Unsplash, autorzy:':'Фотографии с Unsplash, авторы:','Zdjęcie':'Фотография','Zamknij':'Закрыть','Poprzednie':'Назад','Następne':'Дальше','fot.':'фото:','wschód':'восход','zachód':'закат',
+'Kraków':'Краков','Warszawa':'Варшава','Gdańsk':'Гданьск','Wrocław':'Вроцлав','Dzień dobry,':'Здравствуйте!','interesuje mnie sesja':'Меня интересует съёмка','Proponuję start o':'Предлагаю начать в',
+'Kobieta w kanu na turkusowym jeziorze':'Девушка в каноэ на бирюзовом озере','Gitarzystka z czerwoną gitarą':'Гитаристка с красной гитарой','Mama przytula córkę na brukowanej ulicy':'Мама обнимает дочку на мощёной улице','Zimny ogień w dłoniach':'Бенгальский огонь в руках','Portret kobiety z bliska':'Портрет девушки крупным планом','Schody ruchome na stacji':'Эскалатор на станции','Niebo między kamienicami':'Небо между домами','Narożnik szklanego biurowca':'Угол стеклянного здания','Zaułek z ceglanymi ścianami':'Переулок с кирпичными стенами','Uliczka kończąca się morzem':'Улочка, ведущая к морю','Lwica patrzy w obiektyw':'Львица смотрит в объектив','Wodospad w zielonym lesie':'Водопад в зелёном лесу','Pomarańczowa meduza':'Оранжевая медуза','Tęcza pod wodospadem':'Радуга под водопадом','Młody jeleń':'Молодой олень'},()=>draw());
+const t=L.t;let ready=false;
+
+/* ---- pora dnia ---- */
+const H=[[340,'Samuel Zeller','9RqA6tnT0gA','78% 50%',['#f7ebe8','#2b2438','#b53a5e','#fff']],[550,'Andrew Ridley','Kt5hRENuotI','72% 50%',['#eef1ea','#1d261d','#3a6f29','#fff']],[780,'Alexey Topolyanskiy','-oWyJoSqBRM','50% 50%',['#eaf1f7','#10253a','#0f5fb2','#fff']],[1040,'Sylvain Guiheneuc','hIMdKs_0cSE','55% 50%',['#f5efd8','#2a2712','#776000','#fff']],[1170,'Philippe Wuyts','_h7aBovKia4','50% 50%',['#2a140d','#fbe9dd','#ff8f55','#2a140d']],[1270,'Stefanus Martanto Setyo Husodo','GKR1tBkmW3M','62% 50%',['#1d1233','#f1e6ff','#ff8ccb','#1d1233']],[1470,'Greg Rakozy','oMpAz-DN-9I','50% 50%',['#0d0b13','#efe9f5','#d9a8ff','#0d0b13']]];
+const imgs=H.map((h,i)=>{const m=new Image;m.alt='';m.style.objectPosition=h[3];$('ph').append(m);if(!i)m.src='doba/h0.webp';return m});
+addEventListener('load',()=>imgs.forEach((m,i)=>m.src='doba/h'+i+'.webp'));
+const hm=m=>{m=Math.round(m)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+let cur=-1,play=!still,m=340;
+const show=()=>{let i=0;while(i<H.length-2&&m>=H[i+1][0])i++;const p=(m-H[i][0])/(H[i+1][0]-H[i][0]),f=Math.min(1,Math.max(0,(p-.3)/.4));
+ imgs.forEach((g,k)=>g.style.opacity=k===i?1:k===i+1?f:0);$('clk').textContent=hm(m);$('r').value=m;$('r').setAttribute('aria-valuetext',hm(m));
+ const n=f>.5?i+1:i;if(n!==cur){cur=n;const h=H[n],s=document.documentElement.style;['--bg','--ink','--ac','--on'].forEach((v,k)=>s.setProperty(v,h[4][k]));s.colorScheme=n>3?'dark':'light';credit()}};
+const credit=()=>$('cr').textContent=t('fot.')+' '+H[cur][1];
+const ic=()=>{$('play').innerHTML=play?'<svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M4 1.5 16 9 4 16.5z"/></svg>';$('play').setAttribute('aria-label',t(play?'Zatrzymaj dzień':'Uruchom dzień'));delete $('play').dataset.srcarialabel};
+let last=0,wait=1400,seen=true;new IntersectionObserver(e=>{seen=e[0].isIntersecting;last=0;if(play&&seen)requestAnimationFrame(run)}).observe($('top'));
+const run=n=>{if(!play||!seen)return;const d=last?Math.min(60,n-last):0;last=n;if(wait>0)wait-=d;else{m+=d*.05;if(m>=1470){m=1470;play=false;ic()}show()}if(play)requestAnimationFrame(run)};
+const stop=()=>{if(play){play=false;ic()}};
+$('r').oninput=()=>{stop();m=+$('r').value;show()};
+$('play').onclick=()=>{play=!play;if(play){if(m>=1470)m=340;last=wait=0;requestAnimationFrame(run)}ic()};
+$('tk').innerHTML=[6,9,12,15,18,21,24].map((h,i)=>`<span class="${i%2?'x':''}" style="left:${(h*60-340)/11.3}%">${h%24}:00</span>`).join('');
+
+/* ---- galeria ---- */
+const G=[[1011,'l',1.5,'Kobieta w kanu na turkusowym jeziorze','Roberto Nickson','7BjmDICVloE'],[1065,'m',.667,'Uliczka kończąca się morzem','Bertrand Zuchuat','Uax2bg5EizU'],[1074,'n',1.5,'Lwica patrzy w obiektyw','Samuel Scrimshaw','sseiVD2XsOk'],[979,'m',1.5,'Niebo między kamienicami','Jean-Marie Grange','85hdWh8KtR4'],[1027,'l',.667,'Portret kobiety z bliska','Roksolana Zasiadko','LyeduBb2Auk'],[1039,'n',1.5,'Wodospad w zielonym lesie','Andrew Coelho','VB-w_3dnyvI'],[836,'l',1.5,'Gitarzystka z czerwoną gitarą','Lechon Kirb','yvx7LSZSzeo'],[1033,'m',1.5,'Schody ruchome na stacji','Erez Attias','KqVHRmHVwwM'],[1003,'n',.667,'Młody jeleń','E+N Photographies','GYumuBnTqKc'],[838,'l',1.5,'Mama przytula córkę na brukowanej ulicy','London Scout','4-gFGb12hFA'],[1069,'n',1.5,'Pomarańczowa meduza','Marat Gilyadzinov','wpTWYBll4_w'],[1076,'m',1.5,'Narożnik szklanego biurowca','Samuel Zeller','WlD3vixTVUg'],[660,'l',1.5,'Zimny ogień w dłoniach','Morgan Sessions','YIN4xUBaqnk'],[1035,'n',1.5,'Tęcza pod wodospadem','Jared Erondu','j4PaE7E2_Ws'],[1047,'m',1.5,'Zaułek z ceglanymi ścianami','sergee bee','bIQiMWxX_WU']];
+let kind='',vis=[];
+const btn=G.map((g,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="doba/m${g[0]}.webp" loading="lazy" alt="">`;b.onclick=()=>open(vis.indexOf(i));$('gal').append(b);return b});
+// Dzieli zdjęcia na równe rzędy tak, żeby żadnego nie przycinać
+const lay=()=>{vis=G.map((g,i)=>i).filter(i=>!kind||G[i][1]===kind);const W=$('gal').clientWidth,gap=W<600?8:12,T=W<600?210:Math.min(400,W*.28),n=vis.length,best=[0],cut=[0];if(!W)return;
+ const ht=(a,b)=>{let s=0;for(let k=a;k<b;k++)s+=G[vis[k]][2];return(W-gap*(b-a-1))/s};
+ for(let b=1;b<=n;b++){best[b]=1/0;for(let a=Math.max(0,b-6);a<b;a++){const h=ht(a,b),c=best[a]+Math.log(h/T)**2;if(c<best[b]){best[b]=c;cut[b]=a}}}
+ const rows=[];for(let b=n;b>0;b=cut[b])rows.unshift([cut[b],b]);let y=0;for(const[a,b]of rows){const h=ht(a,b);let x=0;for(let k=a;k<b;k++){const w=h*G[vis[k]][2],s=btn[vis[k]].style;s.left=x+'px';s.top=y+'px';s.width=w+'px';s.height=h+'px';x+=w+gap}y+=h+gap}
+ $('gal').style.height=y-gap+'px';btn.forEach((b,i)=>b.classList.toggle('off',!vis.includes(i)));$('flt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind))};
+$('flt').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;lay()}};
+let ww=0;new ResizeObserver(()=>{const w=$('gal').clientWidth;if(w!==ww){ww=w;lay()}}).observe($('gal'));
+let at=0;const pic=()=>{const g=G[vis[at]];$('big').src='doba/g'+g[0]+'.webp';$('big').alt=t(g[3]);$('no').textContent=at+1+' / '+vis.length;$('cap').textContent=t(g[3])+', '+t('fot.')+' '+g[4]};
+const open=i=>{at=i;pic();stop();$('dl').showModal()},go=d=>{at=(at+d+vis.length)%vis.length;pic()};
+$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('cl').onclick=()=>$('dl').close();$('dl').onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
+let sx=null;$('big').onpointerdown=e=>{sx=e.clientX;e.preventDefault()};$('dl').onpointerup=e=>{if(sx!==null&&Math.abs(e.clientX-sx)>45)go(e.clientX<sx?1:-1);sx=null};$('dl').onpointercancel=()=>sx=null;
+
+/* ---- sesje ---- */
+const S=[['Portret w plenerze','Półtorej godziny, jedno miejsce, 15 zdjęć po obróbce','450 zł'],['Rodzina albo para','Dwie godziny, dwa miejsca, 30 zdjęć po obróbce','650 zł'],['Ślub','Od przygotowań do pierwszego tańca, minimum 300 zdjęć','3400 zł']];
+const C=[['Kraków',50.06,19.94],['Warszawa',52.23,21.01],['Gdańsk',54.35,18.65],['Wrocław',51.11,17.03]];
+let ses=0,city=0;
+$('of').onclick=e=>{const b=e.target.closest('button');if(!b)return;ses=+b.dataset.i;offer();$('termin').scrollIntoView({behavior:still?'auto':'smooth'})};
+const offer=()=>{$('of').innerHTML=S.map(([a,b,c],i)=>`<li><h3>${t(a)}</h3><p>${t(b)}</p><strong>${c}</strong><button class="btn" data-i="${i}" aria-pressed="${i===ses}">${t(i===ses?'Wybrano':'Wybierz')}</button></li>`).join('');$('ss').innerHTML=S.map(([a,,c],i)=>`<option value="${i}">${t(a)}, ${c}</option>`).join('');$('ss').value=ses};
+$('ss').onchange=()=>{ses=+$('ss').value;offer()};$('ct').onchange=()=>{city=+$('ct').value;sun()};$('dt').oninput=()=>sun();
+
+/* ---- słońce: wysokość nad horyzontem dla daty i miasta ---- */
+const alt=(ms,la,lo)=>{const R=Math.PI/180,d=ms/864e5-10957.5,g=(357.529+.98560028*d)*R,q=280.459+.98564736*d,l=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=23.439*R,ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),de=Math.asin(Math.sin(e)*Math.sin(l)),h=(280.46062+360.98564737*d+lo)*R-ra;return Math.asin(Math.sin(la*R)*Math.sin(de)+Math.cos(la*R)*Math.cos(de)*Math.cos(h))/R};
+const wf=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),wall=ms=>{const[a,b]=wf.format(ms).split(':');return a*60+ +b};
+let eve='';const p2=v=>String(v).padStart(2,'0');
+const sun=()=>{const v=$('dt').value;if(!v)return;const[,la,lo]=C[city],noon=Date.parse(v+'T12:00:00Z'),z=noon-wall(noon)*6e4,A=[];for(let k=0;k<=1440;k+=2)A.push(alt(z+k*6e4,la,lo));
+ const up=x=>A.findIndex(a=>a>x)*2,dn=x=>{let i=A.length-1;while(i&&A[i]<x)i--;return i*2},r=up(-.833),r6=up(6),s6=dn(6),s=dn(-.833);
+ $('g1').textContent=hm(r)+' – '+hm(r6);$('g2').textContent=hm(s6)+' – '+hm(s);eve=hm(Math.max(0,s6-30));
+ const top=Math.max(...A),K=Math.min(9,220/top),X=k=>k/1440*800,Y=a=>250-a*K;$('sun').setAttribute('viewBox',`0 ${Math.round(250-top*K-14)} 800 ${Math.round(top*K+74)}`);const path=(a,b)=>{let d='';for(let k=a;k<=b;k+=4)d+=(d?'L':'M')+X(k).toFixed(1)+' '+Y(A[k/2|0]).toFixed(1);return d+'L'+X(b).toFixed(1)+' '+Y(A[b/2|0]).toFixed(1)};
+ $('sun').innerHTML=`<defs><clipPath id="cu"><rect x="0" y="-20" width="800" height="325"/></clipPath></defs><path d="M0 250H800" stroke="var(--ln)" stroke-width="2"/><g clip-path="url(#cu)" fill="none" stroke-linecap="round"><path d="${path(r,s)}L${X(s)} 250L${X(r)} 250Z" fill="var(--pan)"/><path d="${path(0,1440)}" stroke="var(--ln)" stroke-width="3"/><path d="${path(r6,s6)}" stroke="var(--ink)" stroke-width="3"/><path d="${path(r,r6)}" stroke="var(--ac)" stroke-width="12"/><path d="${path(s6,s)}" stroke="var(--ac)" stroke-width="12"/></g><text x="${X(r)-16}" y="238" text-anchor="end">${t('wschód')} ${hm(r)}</text><text x="${X(s)+16}" y="238">${t('zachód')} ${hm(s)}</text>`};
+$('fm').onsubmit=e=>{e.preventDefault();const[y,mo,d]=$('dt').value.split('-');$('msg').textContent=[t('Dzień dobry,'),`${t('interesuje mnie sesja')}: ${t(S[ses][0])}, ${t(C[city][0])}, ${d}.${mo}.${y}.`,`${t('Proponuję start o')} ${eve}.`,$('tx').value.trim()].filter(Boolean).join('\n')};
+const dd=new Date(Date.now()+14*864e5);$('dt').value=`${dd.getFullYear()}-${p2(dd.getMonth()+1)}-${p2(dd.getDate())}`;const td=new Date;$('dt').min=`${td.getFullYear()}-${p2(td.getMonth()+1)}-${p2(td.getDate())}`;
+
+const names=[...H.map(h=>[h[1],h[2]]),...G.map(g=>[g[4],g[5]]),['Benjamin Combs','hiAdjnXZxl8']];$('au').innerHTML=names.map(([a,b],i)=>names.findIndex(n=>n[0]===a)===i?`<a href="${U+b}" target="_blank" rel="noopener">${a}</a>`:'').filter(Boolean).join(', ');
+function draw(){offer();$('ct').innerHTML=C.map(([a],i)=>`<option value="${i}">${t(a)}</option>`).join('');$('ct').value=city;sun();ic();$('msg').textContent='';btn.forEach((b,i)=>b.firstChild.alt=t(G[i][3]));if(cur>=0)credit();if($('dl').open)pic()}
+show();L.start();if(play)requestAnimationFrame(run);
+}</script></body></html>
