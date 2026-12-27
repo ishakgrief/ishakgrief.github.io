@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Stronnik – strony internetowe i boty Discord</title>
+<link rel="icon" href="logo.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Robię strony, boty Discord i motywy do Pterodactyla. Zobacz działające przykłady, ceny i przebieg współpracy.">
+<link rel="canonical" href="https://stronnik.online/">
+<meta property="og:type" content="website"><meta property="og:title" content="Stronnik – strony internetowe i boty Discord"><meta property="og:description" content="Robię strony, boty Discord i motywy do Pterodactyla. Zobacz działające przykłady, ceny i przebieg współpracy."><meta property="og:url" content="https://stronnik.online/"><meta property="og:image" content="https://stronnik.online/kwitek.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1010);--ink:light-dark(#111,#f4f4f2);--dim:light-dark(#55585c,#b0b3b6);--line:light-dark(#d5d7d9,#35383b);--red:#e4002b;--pan:light-dark(#f1f2f2,#1a1c1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}h1{font-size:clamp(36px,5.6vw,52px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:22px;letter-spacing:-.01em}p{margin:0}a{color:inherit}
+.b{padding:clamp(40px,5.5vw,76px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:14px max(5vw,16px);border-top:8px solid var(--red)}nav b{font-weight:900;font-size:23px;margin-right:auto;display:flex;gap:11px;align-items:center}nav img{border-radius:8px}nav a{padding:10px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
+button{font:700 16px Onest,sans-serif;min-height:44px;padding:9px 16px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);cursor:pointer}button:hover{background:var(--red);color:#fff}
+.lang{display:flex;gap:4px}.lang button{background:none;color:var(--dim);padding:9px 10px;min-width:44px}.lang [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px}
+.top{padding-bottom:28px;padding-top:36px}.top p{max-width:36em;margin-top:16px;font-size:19px;color:var(--dim)}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;padding-top:0}
+.w{display:block;text-decoration:none}.w img{display:block;width:100%;height:auto;aspect-ratio:1200/760;object-fit:cover;object-position:0 0;border-radius:8px;border:1px solid var(--line)}.w:first-child{grid-column:1/-1}.w:first-child img{aspect-ratio:1440/700}.w:hover img{outline:4px solid var(--red);outline-offset:3px}
+.w div{padding-top:12px}.w h3{font-size:26px}.w p{color:var(--dim);margin-top:4px}
+.real{background:var(--red);color:#fff}.real .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}.real p{margin-top:14px;max-width:30em}.real ul{list-style:none;margin:0;padding:0}.real li{padding:13px 0;border-top:1px solid #ff8fa0}.real li:last-child{border-bottom:1px solid #ff8fa0}
+.pr{margin-top:26px}.pr div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) auto;gap:20px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}.pr div:first-child{border-top:4px solid var(--ink)}.pr p{color:var(--dim)}.pr strong{font-size:clamp(24px,3vw,34px);font-weight:900;white-space:nowrap}
+.how{background:var(--pan)}ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}ol p{margin-top:8px;color:var(--dim)}
+.me .in{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:end;justify-content:space-between}.me p{margin-top:12px;max-width:36em}.me output{display:block;margin-top:8px;color:var(--dim)}#dc{display:inline-block;font-weight:700;text-decoration:none;border-radius:6px;font-size:clamp(20px,3vw,28px);line-height:1.2;padding:20px 26px;background:var(--red);color:#fff}#dc:hover{background:var(--ink);color:var(--bg)}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--dim)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}.real :focus-visible{outline-color:#fff}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#202224;color:#fff}dialog[open]{display:flex;flex-direction:column}dialog header{display:flex;gap:8px;align-items:center;padding:8px max(16px,env(safe-area-inset-left,0px))}dialog b{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}dialog button{background:#3a3d40;color:#fff}dialog button[aria-pressed=true]{background:#fff;color:#111}
+iframe{flex:1;width:100%;border:0;background:#fff;margin:auto}iframe.ph{width:390px;max-width:100%}
+@media(max-width:760px){.works,.real .in,ol{grid-template-columns:minmax(0,1fr)}.pr div{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.pr p{grid-row:2;grid-column:1/-1}nav b{flex-basis:100%}.sz{display:none}.w:first-child img{aspect-ratio:1200/760;object-position:78% 0}.w h3{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav><b><img src="logo.svg" alt="" width="40" height="40"><span id="nick"></span></b><a href="#works" data-t="n1"></a><a href="#price" data-t="n2"></a><a href="#contact" data-t="n3"></a><span class="lang"><button id="pl">PL</button><button id="ru">RU</button></span></nav>
+<main><section class="b top"><div class="in"><h1 data-t="h"></h1><p data-t="lead"></p></div></section>
+<section class="b works-b" id="works" style="padding-top:0"><div class="in works" id="ws"></div></section>
+<section class="b real"><div class="in"><div><h2 data-t="rh"></h2><p data-t="rp"></p></div><ul id="rl"></ul></div></section>
+<section class="b" id="price"><div class="in"><h2 data-t="ph"></h2><div class="pr" id="pr"></div></div></section>
+<section class="b how"><div class="in"><h2 data-t="oh"></h2><ol id="ol"></ol></div></section>
+<section class="b me" id="contact"><div class="in"><div><h2 data-t="ch"></h2><p data-t="cp"></p></div><div><a id="dc" target="_blank" rel="noopener" data-t="cb"></a><output id="co" data-t="cc"></output></div></div></section></main>
+<footer><div class="in" data-t="ft"></div></footer>
+<dialog id="dl" aria-labelledby="dt"><header><b id="dt"></b><button class="sz" id="pc" data-t="pc"></button><button class="sz" id="tel" data-t="tel"></button><button id="cl" data-t="close"></button></header><iframe id="fr" title=""></iframe></dialog>
+<script>{
+// ===== ИМЯ И ССЫЛКА НА ПРОФИЛЬ USEME: ЗДЕСЬ МОЖНО ПОМЕНЯТЬ =====
+const NICK='Stronnik';
+const USEME='https://useme.com/pl/';
+// =========================================
+const $=i=>document.getElementById(i);
+const T={ru:{n1:'Работы',n2:'Цены',n3:'Написать',h:'Делаю сайты, Discord‑ботов и темы для Pterodactyl',lead:'Для серверов Minecraft, хостингов и небольших фирм. Сначала показываю макет, потом делаю.',
+rh:'Рабочая панель, а не макет',rp:'Доработал панель Pterodactyl под свой хостинг. Она установлена и работает, а вот что я в неё добавил.',
+rl:['Свои темы оформления и меню','Интерфейс на русском и польском, включая админку','Вход через Discord для привязанных аккаунтов','Роли админов с правами по разделам и серверам','Объявления, режим техработ и причины падений сервера'],
+ph:'Цены',pr:[['Сайт сервера Minecraft','Одна страница: режимы, адрес, привилегии, правила. Магазин с оплатой считаю отдельно','от 200 zł'],['Сайт для фирмы','Услуги, цены, часы работы, карта и форма заявки','от 300 zł'],['Discord-бот','Тикеты, роли, опросы или свои команды','от 100 zł'],['Тема для Pterodactyl','Цвета, логотип и меню под твой хостинг','от 100 zł']],
+oh:'Как проходит работа',ol:[['Пишешь мне','Рассказываешь, что нужно и к какому дню.'],['Смотришь макет','Показываю, как это будет выглядеть, и называю цену.'],['Платишь через Useme','Useme хранит деньги, пока я делаю сайт. Ход работы показываю.'],['Проверяешь и забираешь','На проверку есть 7 дней. Правки из предложения делаю без доплаты.']],
+ch:'Напиши, что нужно сделать',cp:'В работе использую ИИ, результат проверяю сам на компьютере и телефоне.',cb:'Написать мне на Useme',cc:'Мой ник там: Stronnik',ft:'Kwitek, ZorzVisuals, PlayPL, Puchacz и Szprycha сделаны как примеры: таких программы, мода, сервера, бота и мастерской нет.',pc:'Компьютер',tel:'Телефон',close:'Закрыть',
+ws:[['kwitek','Kwitek','3D-сайт программы для счетов: при прокрутке документы сами складываются в график'],['wizual','ZorzVisuals','Сайт визуала: меню управляет 3D-персонажем и перекрашивает всю страницу'],['pixel','PlayPL','Сайт и магазин сервера: живой 3D-герой, восемь привилегий, сундуки и монеты'],['bot','Puchacz','Тёмный сайт Discord-бота с чатом, который отвечает'],['rower','Szprycha','Светлый сайт веломастерской с расчётом цены']]},
+pl:{n1:'Prace',n2:'Ceny',n3:'Kontakt',h:'Robię strony, boty Discord i motywy do Pterodactyla',lead:'Dla serwerów Minecraft, hostingów i małych firm. Najpierw pokazuję projekt, potem robię.',
+rh:'Działający panel, nie makieta',rp:'Przerobiłem panel Pterodactyl pod własny hosting. Jest zainstalowany i działa, a oto co w nim dodałem.',
+rl:['Własne motywy i menu','Interfejs po rosyjsku i polsku, razem z panelem admina','Logowanie przez Discord dla połączonych kont','Role adminów z prawami do działów i serwerów','Ogłoszenia, tryb prac technicznych i przyczyny awarii serwera'],
+ph:'Ceny',pr:[['Strona serwera Minecraft','Jedna strona: tryby, adres, rangi, regulamin. Sklep z płatnościami wyceniam osobno','od 200 zł'],['Strona dla firmy','Usługi, ceny, godziny otwarcia, mapa i formularz','od 300 zł'],['Bot Discord','Tickety, role, ankiety albo własne komendy','od 100 zł'],['Motyw do Pterodactyla','Kolory, logo i menu pod Twój hosting','od 100 zł']],
+oh:'Jak wygląda współpraca',ol:[['Piszesz do mnie','Mówisz, czego potrzebujesz i na kiedy.'],['Oglądasz projekt','Pokazuję, jak to będzie wyglądać, i podaję cenę.'],['Płacisz przez Useme','Useme trzyma pieniądze, a ja robię stronę i pokazuję postępy.'],['Sprawdzasz i odbierasz','Masz 7 dni na sprawdzenie. Poprawki z oferty robię bez dopłaty.']],
+ch:'Napisz, co mam zrobić',cp:'W pracy korzystam z AI, a efekt sam sprawdzam na komputerze i telefonie.',cb:'Napisz do mnie na Useme',cc:'Mój nick to Stronnik',ft:'Kwitek, ZorzVisuals, PlayPL, Puchacz i Szprycha to przykłady: taki program, mod, serwer, bot i warsztat nie istnieją.',pc:'Komputer',tel:'Telefon',close:'Zamknij',
+ws:[['kwitek','Kwitek','Strona 3D programu do faktur: podczas przewijania dokumenty same układają się w wykres'],['wizual','ZorzVisuals','Strona modu wizualnego: menu steruje postacią 3D i przemalowuje całą stronę'],['pixel','PlayPL','Strona i sklep serwera: żywa postać 3D, osiem rang, skrzynki i monety'],['bot','Puchacz','Ciemna strona bota Discord z czatem, który odpowiada'],['rower','Szprycha','Jasna strona serwisu rowerowego z kalkulatorem ceny']]}};
+let L;const size=p=>{$('fr').classList.toggle('ph',p);$('pc').setAttribute('aria-pressed',!p);$('tel').setAttribute('aria-pressed',p)};
+const lang=l=>{L=l;const t=T[l];document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+$('ws').innerHTML=t.ws.map(([f,n,d])=>`<a class="w" href="${f}.html${l=='ru'?'#ru':''}" data-f="${f}" data-n="${n}"><img src="${f}.jpg" alt="" width="1200" height="760"><div><h3>${n}</h3><p>${d}</p></div></a>`).join('');
+$('rl').innerHTML=t.rl.map(x=>`<li>${x}</li>`).join('');$('pr').innerHTML=t.pr.map(([a,b,c])=>`<div><h3>${a}</h3><p>${b}</p><strong>${c}</strong></div>`).join('');$('ol').innerHTML=t.ol.map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('');
+for(const x of['ru','pl'])$(x).setAttribute('aria-pressed',x==l)};
+const pick=l=>{lang(l);try{localStorage.setItem('jezyk',l)}catch{}};
+$('nick').textContent=NICK;$('dc').href=USEME;$('ru').onclick=()=>pick('ru');$('pl').onclick=()=>pick('pl');
+$('ws').onclick=e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();$('dt').textContent=$('fr').title=a.dataset.n;$('fr').src=a.getAttribute('href');size(false);$('dl').showModal()};
+$('pc').onclick=()=>size(false);$('tel').onclick=()=>size(true);$('cl').onclick=()=>$('dl').close();$('dl').onclose=()=>$('fr').src='about:blank';
+// Zawsze zaczynamy po polsku, chyba że gość sam wybrał rosyjski
+let s;try{s=localStorage.getItem('jezyk')}catch{}lang(s==='ru'?'ru':'pl');
+}</script></body></html>
