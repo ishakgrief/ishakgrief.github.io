@@ -1,0 +1,54 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "meta": {
+  "title": "Nocna Poczta",
+  "author": "Stronnik",
+  "description": "Przykładowa strona serii książek"
+ },
+ "landingPage": "/wp-admin/edit.php?post_type=ksiazka",
+ "preferredVersions": {
+  "php": "8.3",
+  "wp": "latest"
+ },
+ "login": true,
+ "steps": [
+  {
+   "step": "setSiteLanguage",
+   "language": "pl_PL"
+  },
+  {
+   "step": "installTheme",
+   "themeData": {
+    "resource": "url",
+    "url": "https://stronnik.online/nocna-poczta/motyw-nocna-poczta.zip"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "url",
+    "url": "https://stronnik.online/nocna-poczta/seria-ksiazek.zip"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "url",
+    "url": "https://stronnik.online/nocna-poczta/nocna-poczta-demo.zip"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-load.php'; npd_wstaw();"
+  }
+ ]
+}
